@@ -46,7 +46,7 @@ export const annualRevenueList = [
   { label: '500,001€ to 2,000,000€', value: '500.001€-2.000.000€' },
   { label: '2,000,001€ to 50,000,000€', value: '2.000.001€-50.000.000€' },
   { label: '50,000,001€ to 1,000,000,000€', value: '50.000.001€-1.000.000.000€' },
-  { label: 'Over 1,000,000,000€', value: '>1.000.000.000' }
+  { label: 'Over 1,000,000,000€', value: '>1.000.000.000€' }
 ];
 
 const Validations = buildValidations({
