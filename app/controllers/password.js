@@ -38,7 +38,7 @@ export default class PasswordController extends Controller {
   doSubmit(user) {
     let self = this;
     user
-      .save()
+      .save({ adapterOptions: { passwordInputOnly: true } })
       .then(function () {
         self.get('session').invalidate();
       })

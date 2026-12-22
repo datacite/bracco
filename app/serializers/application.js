@@ -1,6 +1,17 @@
 import JSONAPISerializer from '@ember-data/serializer/json-api';
 
 export default JSONAPISerializer.extend({
+  serialize(snapshot) {
+    let json = this._super(...arguments);
+
+    if (snapshot.adapterOptions?.passwordInputOnly) {
+      json.data.attributes = {
+        passwordInput: json.data.attributes.passwordInput
+      };
+    }
+
+    return json;
+  },
   keyForAttribute(key) {
     return key;
   },
