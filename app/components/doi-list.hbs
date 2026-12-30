@@ -116,11 +116,11 @@
             {{#each this.model.meta.states as |state|}}
               <li>
                 {{#if this.model.query.state}}
-                  <LinkTo @route={{this.link}} @query={{hash state=null}} aria-label="Clear State filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 state=null}} aria-label="Clear State filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
-                  <LinkTo @route={{this.link}} @query={{hash state=state.id}} aria-label="Filter DOIs by State {{state.title}}">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 state=state.id}} aria-label="Filter DOIs by State {{state.title}}">
                     <i class="far fa-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{/if}}
@@ -135,7 +135,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash state=''}} aria-label="Clear State filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 state=''}} aria-label="Clear State filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -162,13 +162,13 @@
             {{#each this.model.meta.resourceTypes as |resourceType|}}
               <li>
                 {{#if this.model.query.resource-type-id}}
-                  <LinkTo @route={{this.link}} @query={{hash resource-type-id=''}} aria-label="Clear Resource Type filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 resource-type-id=''}} aria-label="Clear Resource Type filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
                   <LinkTo
                     @route={{this.link}}
-                    @query={{hash resource-type-id=resourceType.id}}
+                    @query={{hash page=1 resource-type-id=resourceType.id}}
                     aria-label="Filter DOIs by Resource Type {{resourceType.title}}"
                   >
                     <i class="far fa-square" aria-hidden="true"></i>
@@ -185,7 +185,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash resource-type-id=''}} aria-label="Clear Resource Type filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 resource-type-id=''}} aria-label="Clear Resource Type filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -213,11 +213,11 @@
               {{#each this.model.meta.published as |year|}}
                 <li>
                   {{#if this.model.query.published}}
-                    <LinkTo @route={{this.link}} @query={{hash published=''}} aria-label="Clear Year published filter">
+                    <LinkTo @route={{this.link}} @query={{hash page=1 published=''}} aria-label="Clear Year published filter">
                       <i class="far fa-check-square" aria-hidden="true"></i>
                     </LinkTo>
                   {{else}}
-                    <LinkTo @route={{this.link}} @query={{hash published=year.id}} aria-label="Filter DOIs by Year published {{year.title}}">
+                    <LinkTo @route={{this.link}} @query={{hash page=1 published=year.id}} aria-label="Filter DOIs by Year published {{year.title}}">
                       <i class="far fa-square" aria-hidden="true"></i>
                     </LinkTo>
                   {{/if}}
@@ -232,7 +232,7 @@
               {{/each}}
             {{else}}
               <li>
-                <LinkTo @route={{this.link}} @query={{hash published=''}} aria-label="Clear Year published filter">
+                <LinkTo @route={{this.link}} @query={{hash page=1 published=''}} aria-label="Clear Year published filter">
                   <i class="far fa-check-square" aria-hidden="true"></i>
                 </LinkTo>
                 <div class="facet-title">
@@ -259,11 +259,11 @@
             {{#each this.model.meta.created as |year|}}
               <li>
                 {{#if this.model.query.created}}
-                  <LinkTo @route={{this.link}} @query={{hash created=''}} aria-label="Clear Year created filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 created=''}} aria-label="Clear Year created filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
-                  <LinkTo @route={{this.link}} @query={{hash created=year.id}} aria-label="Filter DOIs by Year created {{year.title}}">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 created=year.id}} aria-label="Filter DOIs by Year created {{year.title}}">
                     <i class="far fa-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{/if}}
@@ -278,7 +278,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash created=''}} aria-label="Clear Year created filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 created=''}} aria-label="Clear Year created filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -309,11 +309,11 @@
             {{#each this.model.meta.registered as |year|}}
               <li>
                 {{#if this.model.query.registered}}
-                  <LinkTo @route={{this.link}} @query={{hash registered=''}} aria-label="Clear Year registered filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 registered=''}} aria-label="Clear Year registered filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
-                  <LinkTo @route={{this.link}} @query={{hash registered=year.id}} aria-label="Filter DOIs by Year registered {{year.title}}">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 registered=year.id}} aria-label="Filter DOIs by Year registered {{year.title}}">
                     <i class="far fa-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{/if}}
@@ -328,7 +328,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash registered=''}} aria-label="Clear Year registered filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 registered=''}} aria-label="Clear Year registered filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -364,11 +364,11 @@
             {{#each this.model.meta.clients as |client|}}
               <li>
                 {{#if this.model.query.client-id}}
-                  <LinkTo @route={{this.link}} @query={{hash client-id=''}} aria-label="Clear Repository filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 client-id=''}} aria-label="Clear Repository filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
-                  <LinkTo @route={{this.link}} @query={{hash client-id=client.id}} aria-label="Filter DOIs by Repository {{client.title}}">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 client-id=client.id}} aria-label="Filter DOIs by Repository {{client.title}}">
                     <i class="far fa-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{/if}}
@@ -383,7 +383,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash client-id=''}} aria-label="Clear Repository filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 client-id=''}} aria-label="Clear Repository filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -416,13 +416,13 @@
               {{#if (not-eq affiliation.id affiliation.title)}}
                 <li>
                   {{#if this.model.query.affiliation-id}}
-                    <LinkTo @route={{this.link}} @query={{hash affiliation-id=null}} aria-label="Clear Affiliation filter">
+                    <LinkTo @route={{this.link}} @query={{hash page=1 affiliation-id=null}} aria-label="Clear Affiliation filter">
                       <i class="far fa-check-square" aria-hidden="true"></i>
                     </LinkTo>
                   {{else}}
                     <LinkTo
                       @route={{this.link}}
-                      @query={{hash affiliation-id=affiliation.id}}
+                      @query={{hash page=1 affiliation-id=affiliation.id}}
                       aria-label="Filter DOIs by Affiliation {{affiliation.title}}"
                     >
                       <i class="far fa-square" aria-hidden="true"></i>
@@ -440,7 +440,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash affiliation-id=''}} aria-label="Clear Affiliation filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 affiliation-id=''}} aria-label="Clear Affiliation filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -468,11 +468,11 @@
               {{#each this.model.meta.prefixes as |prefix|}}
                 <li>
                   {{#if this.model.query.prefix}}
-                    <LinkTo @route={{this.link}} @query={{hash prefix=''}} aria-label="Clear Prefix filter">
+                    <LinkTo @route={{this.link}} @query={{hash page=1 prefix=''}} aria-label="Clear Prefix filter">
                       <i class="far fa-check-square" aria-hidden="true"></i>
                     </LinkTo>
                   {{else}}
-                    <LinkTo @route={{this.link}} @query={{hash prefix=prefix.id}} aria-label="Filter DOIs by Prefix {{prefix.title}}">
+                    <LinkTo @route={{this.link}} @query={{hash page=1 prefix=prefix.id}} aria-label="Filter DOIs by Prefix {{prefix.title}}">
                       <i class="far fa-square" aria-hidden="true"></i>
                     </LinkTo>
                   {{/if}}
@@ -487,7 +487,7 @@
               {{/each}}
             {{else}}
               <li>
-                <LinkTo @route={{this.link}} @query={{hash prefix=''}} aria-label="Clear Prefix filter">
+                <LinkTo @route={{this.link}} @query={{hash page=1 prefix=''}} aria-label="Clear Prefix filter">
                   <i class="far fa-check-square" aria-hidden="true"></i>
                 </LinkTo>
                 <div class="facet-title">
@@ -515,13 +515,13 @@
             {{#each this.model.meta.certificates as |certificate|}}
               <li>
                 {{#if this.model.query.certificate}}
-                  <LinkTo @route={{this.link}} @query={{hash certificate=''}} aria-label="Clear Repository Certificate filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 certificate=''}} aria-label="Clear Repository Certificate filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
                   <LinkTo
                     @route={{this.link}}
-                    @query={{hash certificate=certificate.id}}
+                    @query={{hash page=1 certificate=certificate.id}}
                     aria-label="Filter DOIs by Repository Certificate {{certificate.title}}"
                   >
                     <i class="far fa-square" aria-hidden="true"></i>
@@ -538,7 +538,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash certificate=''}} aria-label="Clear Repository Certificate filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 certificate=''}} aria-label="Clear Repository Certificate filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -566,13 +566,13 @@
               {{#each this.model.meta.schemaVersions as |schemaVersion|}}
                 <li>
                   {{#if this.model.query.schema-version}}
-                    <LinkTo @route={{this.link}} @query={{hash schema-version=''}} aria-label="Clear Schema Version filter">
+                    <LinkTo @route={{this.link}} @query={{hash page=1 schema-version=''}} aria-label="Clear Schema Version filter">
                       <i class="far fa-check-square" aria-hidden="true"></i>
                     </LinkTo>
                   {{else}}
                     <LinkTo
                       @route={{this.link}}
-                      @query={{hash schema-version=schemaVersion.id}}
+                      @query={{hash page=1 schema-version=schemaVersion.id}}
                       aria-label="Filter DOIs by Schema Version {{schemaVersion.title}}"
                     >
                       <i class="far fa-square" aria-hidden="true"></i>
@@ -589,7 +589,7 @@
               {{/each}}
             {{else}}
               <li>
-                <LinkTo @route={{this.link}} @query={{hash schema-version=''}} aria-label="Clear Schema Version filter">
+                <LinkTo @route={{this.link}} @query={{hash page=1 schema-version=''}} aria-label="Clear Schema Version filter">
                   <i class="far fa-check-square" aria-hidden="true"></i>
                 </LinkTo>
                 <div class="facet-title">
@@ -619,11 +619,11 @@
             {{#each this.model.meta.sources as |source|}}
               <li>
                 {{#if this.model.query.source}}
-                  <LinkTo @route={{this.link}} @query={{hash source=null}} aria-label="Clear Source filter">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 source=null}} aria-label="Clear Source filter">
                     <i class="far fa-check-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{else}}
-                  <LinkTo @route={{this.link}} @query={{hash source=source.id}} aria-label="Filter DOIs by Source {{source.title}}">
+                  <LinkTo @route={{this.link}} @query={{hash page=1 source=source.id}} aria-label="Filter DOIs by Source {{source.title}}">
                     <i class="far fa-square" aria-hidden="true"></i>
                   </LinkTo>
                 {{/if}}
@@ -638,7 +638,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash source=''}} aria-label="Clear Source filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 source=''}} aria-label="Clear Source filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
@@ -672,7 +672,7 @@
                 {{#if this.model.query.link-check-status}}
                   <LinkTo
                     @route={{this.link}}
-                    @query={{hash link-check-status=null}}
+                    @query={{hash page=1 link-check-status=null}}
                     aria-label="Clear Link Check Status filter"
                   >
                     <i class="far fa-check-square" aria-hidden="true"></i>
@@ -680,7 +680,7 @@
                 {{else}}
                   <LinkTo
                     @route={{this.link}}
-                    @query={{hash link-check-status=linkCheckStatus.id}}
+                    @query={{hash page=1 link-check-status=linkCheckStatus.id}}
                     aria-label="Filter DOIs by Link Check Status {{linkCheckStatus.id}}"
                   >
                     <i class="far fa-square" aria-hidden="true"></i>
@@ -697,7 +697,7 @@
             {{/each}}
           {{else}}
             <li>
-              <LinkTo @route={{this.link}} @query={{hash link-check-status=''}} aria-label="Clear Link Check Status filter">
+              <LinkTo @route={{this.link}} @query={{hash page=1 link-check-status=''}} aria-label="Clear Link Check Status filter">
                 <i class="far fa-check-square" aria-hidden="true"></i>
               </LinkTo>
               <div class="facet-title">
